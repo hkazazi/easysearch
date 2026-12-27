@@ -1,0 +1,50 @@
+.afra-ref-row {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 10px 10px !important;
+  margin: -2px 0 0 !important;
+  direction: rtl !important;
+}
+
+.afra-ref-row .afra-ref-btn {
+  all: unset !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 10px !important;
+  border: 1px solid #cfe0ff !important;
+  border-radius: 999px !important;
+  background: #eef4ff !important;
+  color: #0b3b8c !important;
+  font-family: Tahoma, "Segoe UI", system-ui, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+}
+
+.afra-ref-row .afra-ref-btn:hover {
+  background: #dbe8ff !important;
+  border-color: #a9c8ff !important;
+}
+
+.afra-ref-row .afra-ref-btn:focus-visible {
+  outline: 2px solid #0b3b8c !important;
+  outline-offset: 2px !important;
+}
+
+.afra-ref-row .afra-ref-btn--done {
+  background: #e7f8ef !important;
+  border-color: #bfe9d2 !important;
+  color: #0a7d43 !important;
+}
+
+.afra-ref-row .afra-ref-btn--fail {
+  background: #fdeeee !important;
+  border-color: #f3c9c9 !important;
+  color: #b3261e !important;
+}

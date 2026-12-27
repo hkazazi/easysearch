@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>جست‌وجوی قیمتی — افراشاپ</title>
+    <link rel="stylesheet" href="results.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="brand">
+        <span class="logo">ا</span>
+        <div>
+          <h1>جست‌وجوی قیمتی افراشاپ</h1>
+          <p>نتایج بزرگ با چیدمان چندستونه</p>
+        </div>
+      </div>
+      <a class="site-link" href="https://afraa.shop/" target="_blank" rel="noreferrer">سایت</a>
+    </header>
+
+    <main class="page">
+      <section class="search">
+        <div class="range">
+          <label class="field">
+            <span>از (میلیون تومان)</span>
+            <input id="minPrice" type="text" inputmode="numeric" value="300" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>تا (میلیون تومان)</span>
+            <input id="maxPrice" type="text" inputmode="numeric" value="400" autocomplete="off" />
+          </label>
+        </div>
+
+        <label class="field grow">
+          <span>جست‌وجو در نام محصول (اختیاری)</span>
+          <input id="keyword" type="text" placeholder="مثلا lenovo، asus، Victus" autocomplete="off" />
+        </label>
+
+        <label class="field device">
+          <span>نوع دستگاه</span>
+          <select id="device" aria-label="نوع دستگاه">
+            <option value="laptop">فقط لپ‌تاپ</option>
+            <option value="monitor">فقط مانیتور</option>
+            <option value="other">سایر دستگاه‌ها (نه لپ‌تاپ، نه مانیتور)</option>
+            <option value="all">همه محصولات</option>
+          </select>
+        </label>
+
+        <label class="field source">
+          <span>فروشگاه</span>
+          <select id="source" aria-label="فروشگاه">
+            <option value="afraa">افراشاپ</option>
+            <option value="rightech">رایتک</option>
+            <option value="both">هر دو فروشگاه</option>
+          </select>
+        </label>
+
+        <button id="searchBtn" class="primary" type="button">جست‌وجو</button>
+
+        <div class="spec-filters" id="laptopFilters" aria-label="فیلتر مشخصات فنی لپ‌تاپ">
+          <label class="field">
+            <span>گرافیک</span>
+            <select id="gpuFilter" aria-label="فیلتر گرافیک">
+              <option value="">همه</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>پردازنده</span>
+            <select id="cpuFilter" aria-label="فیلتر پردازنده">
+              <option value="">همه</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>رم (حداقل)</span>
+            <select id="ramFilter" aria-label="حداقل حافظه رم">
+              <option value="">همه</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>حافظه (حداقل)</span>
+            <select id="ssdFilter" aria-label="حداقل حافظه SSD">
+              <option value="">همه</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="spec-filters monitor-filters" id="monitorFilters" aria-label="فیلتر مشخصات مانیتور" hidden>
+          <label class="field">
+            <span>سایز صفحه نمایش (اینچ)</span>
+            <select id="monitorSizeFilter" aria-label="فیلتر سایز صفحه نمایش">
+              <option value="">همه</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="status-wrap">
+          <p class="status" id="status">عدد را به میلیون بنویسید؛ ۳۰۰ یعنی ۳۰۰٬۰۰۰٬۰۰۰ تومان.</p>
+          <p class="total" id="totalCount">تعداد نتایج: ۰ محصول</p>
+        </div>
+        <div class="controls">
+          <label class="cols">
+            <span>ترتیب قیمت</span>
+            <select id="sortOrder">
+              <option value="price-asc">ارزان به گران</option>
+              <option value="price-desc">گران به ارزان</option>
+            </select>
+          </label>
+          <label class="cols">
+            <span>تعداد ستون</span>
+            <select id="columns">
+              <option value="2">۲ ستون</option>
+              <option value="3" selected>۳ ستون</option>
+              <option value="4">۴ ستون</option>
+              <option value="5">۵ ستون</option>
+            </select>
+          </label>
+          <label class="cols">
+            <span>حالت نمایش</span>
+            <select id="density">
+              <option value="normal">عادی</option>
+              <option value="compact">فشرده</option>
+              <option value="list">لیست خطی</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="grid" id="grid"></section>
+      <div class="more-row">
+        <button id="more" class="more" type="button" hidden>نمایش محصولات بیشتر</button>
+        <button id="showAll" class="more show-all" type="button">نمایش همه</button>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <label class="ref">
+        <span>کد رفرال</span>
+        <input id="refCode" type="text" spellcheck="false" autocomplete="off" />
+      </label>
+      <button id="saveRef" class="ghost" type="button">ذخیره</button>
+    </footer>
+
+    <script src="../shared/specs.js"></script>
+    <script src="results.js"></script>
+  </body>
+</html>

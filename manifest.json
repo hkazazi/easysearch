@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "افراشاپ — کپی لینک رفرال و جست‌وجوی قیمتی",
+  "version": "1.9.0",
+  "description": "کپی سریع لینک محصول با کد رفرال از صفحه لیست، و جست‌وجوی قیمتی لپ‌تاپ، مانیتور یا سایر دستگاه‌ها در افراشاپ و رایتک با فیلتر گرافیک، پردازنده، رم، حافظه و سایز مانیتور، نمایش روشنایی بر حسب نیت و کش ۱۲ ساعته.",
+  "permissions": ["storage", "clipboardWrite"],
+  "host_permissions": [
+    "https://afraa.shop/*",
+    "https://www.afraa.shop/*",
+    "https://rightech.ir/*",
+    "https://www.rightech.ir/*"
+  ],
+  "action": {
+    "default_title": "افراشاپ",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://afraa.shop/*", "https://www.afraa.shop/*"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

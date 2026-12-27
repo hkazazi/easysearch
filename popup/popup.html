@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>افراشاپ</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div class="brand">
+        <span class="logo">ا</span>
+        <div>
+          <h1>افراشاپ</h1>
+          <p>کپی لینک رفرال + جست‌وجوی قیمتی</p>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button id="openBig" class="big" type="button" title="باز کردن نتایج در یک صفحه بزرگ">صفحه بزرگ</button>
+        <a class="site-link" href="https://afraa.shop/" target="_blank" rel="noreferrer">سایت</a>
+      </div>
+    </header>
+
+    <section class="search">
+      <div class="range">
+        <label class="field">
+          <span>از (میلیون تومان)</span>
+          <input id="minPrice" type="text" inputmode="numeric" value="300" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>تا (میلیون تومان)</span>
+          <input id="maxPrice" type="text" inputmode="numeric" value="400" autocomplete="off" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>جست‌وجو در نام محصول (اختیاری)</span>
+        <input id="keyword" type="text" placeholder="مثلا لنوو، ایسوس، Victus" autocomplete="off" />
+      </label>
+
+      <div class="spec-filters" id="laptopFilters" aria-label="فیلتر مشخصات فنی لپ‌تاپ">
+        <label class="field">
+          <span>گرافیک</span>
+          <select id="gpuFilter" aria-label="فیلتر گرافیک">
+            <option value="">همه</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>پردازنده</span>
+          <select id="cpuFilter" aria-label="فیلتر پردازنده">
+            <option value="">همه</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>رم (حداقل)</span>
+          <select id="ramFilter" aria-label="حداقل حافظه رم">
+            <option value="">همه</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>حافظه (حداقل)</span>
+          <select id="ssdFilter" aria-label="حداقل حافظه SSD">
+            <option value="">همه</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="spec-filters monitor-filters" id="monitorFilters" aria-label="فیلتر مشخصات مانیتور" hidden>
+        <label class="field">
+          <span>سایز صفحه نمایش (اینچ)</span>
+          <select id="monitorSizeFilter" aria-label="فیلتر سایز صفحه نمایش">
+            <option value="">همه</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row2">
+        <label class="mini">
+          <span>نوع دستگاه</span>
+          <select id="device" aria-label="نوع دستگاه">
+            <option value="laptop">فقط لپ‌تاپ</option>
+            <option value="monitor">فقط مانیتور</option>
+            <option value="other">سایر دستگاه‌ها (نه لپ‌تاپ، نه مانیتور)</option>
+            <option value="all">همه محصولات</option>
+          </select>
+        </label>
+        <label class="mini">
+          <span>فروشگاه</span>
+          <select id="source" aria-label="فروشگاه">
+            <option value="afraa">افراشاپ</option>
+            <option value="rightech">رایتک</option>
+            <option value="both">هر دو فروشگاه</option>
+          </select>
+        </label>
+        <label class="mini">
+          <span>ترتیب قیمت</span>
+          <select id="sortOrder">
+            <option value="price-asc">ارزان به گران</option>
+            <option value="price-desc">گران به ارزان</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="searchBtn" class="primary" type="button">جست‌وجو در بازه قیمتی</button>
+
+      <div class="modes">
+        <label class="mini">
+          <span>اندازهٔ پاپ‌آپ</span>
+          <select id="popupLayout">
+            <option value="normal">معمولی</option>
+            <option value="two">۲ ستونه</option>
+            <option value="big">بزرگ ۲ ستونه (۷۶۰px)</option>
+          </select>
+        </label>
+        <button id="openBigAlt" class="big-inline" type="button">صفحهٔ کامل (تا ۵ ستون)</button>
+      </div>
+
+      <p class="hint">عدد را به میلیون بنویسید؛ ۳۰۰ یعنی ۳۰۰٬۰۰۰٬۰۰۰ تومان.</p>
+    </section>
+
+    <section class="status" id="status" hidden></section>
+
+    <section class="results" id="results"></section>
+
+    <footer class="foot">
+      <label class="ref">
+        <span>کد رفرال</span>
+        <input id="refCode" type="text" spellcheck="false" autocomplete="off" />
+      </label>
+      <button id="saveRef" class="ghost" type="button">ذخیره</button>
+    </footer>
+
+    <script src="../shared/specs.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
